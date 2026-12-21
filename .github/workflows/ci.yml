@@ -1,0 +1,22 @@
+name: Reverse Engineer Anything checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check local server and browser script syntax
+        run: |
+          node --check server.mjs
+          node --check public/app.js
